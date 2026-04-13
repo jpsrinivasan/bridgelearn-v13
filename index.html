@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BridgeLearn V13</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<h1>🌌 BridgeLearn V13</h1>
+
+<div>
+  <button onclick="loadModule('galaxy')">Galaxy</button>
+  <button onclick="loadModule('quiz')">Quiz</button>
+</div>
+
+<input type="text" id="search" placeholder="Search..." oninput="searchContent()">
+
+<div id="content"></div>
+
+<script src="app.js"></script>
+</body>
+</html>body {
+  font-family: Arial;
+  background: black;
+  color: white;
+  text-align: center;
+}
+
+button {
+  margin: 10px;
+  padding: 10px;
+  background: purple;
+  color: white;
+  border: none;
+}
+
+button:hover {
+  background: orange;
+}body {
+  font-family: Arial;
+  background: black;
+  color: white;
+  text-align: center;
+}
+
+button {
+  margin: 10px;
+  padding: 10px;
+  background: purple;
+  color: white;
+  border: none;
+}
+
+button:hover {
+  background: orange;
+}let currentData = [];
+
+async function loadModule(module) {
+  let file = "";
+
+  if (module === "galaxy") file = "data/galaxy.json";
+  if (module === "quiz") file = "data/quiz.json";
+
+  const res = await fetch(file);
+  const data = await res.json();
+
+  currentData = data;
+  render(data);
+}
+
+function render(data) {
+  const container = document.getElementById("content");
+  container.innerHTML = "";
+
+  data.forEach(item => {
+    const div = document.createElement("div");
+    div.innerHTML = `
+      <h3>${item.title}</h3>
+      <p>${item.lesson}</p>
+      <button onclick="startQuiz('${item.title}')">Quiz</button>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function searchContent() {
+  const q = document.getElementById("search").value.toLowerCase();
+
+  const filtered = currentData.filter(x =>
+    x.title.toLowerCase().includes(q)
+  );
+
+  render(filtered);
+}
+
+function startQuiz(title) {
+  alert("Quiz starting for " + title);
+}[
+  {
+    "title": "Milky Way",
+    "lesson": "We live in the Milky Way galaxy."
+  },
+  {
+    "title": "Spiral Galaxy",
+    "lesson": "Spiral galaxies have arms."
+  }
+][
+  {
+    "title": "Galaxy Quiz",
+    "lesson": "What is a galaxy?"
+  }
+]
